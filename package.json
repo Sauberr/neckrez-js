@@ -1,0 +1,63 @@
+{
+  "name": "neckrez",
+  "version": "0.1.0",
+  "description": "JavaScript and TypeScript client for the Neckrez API: VPS, dedicated CPU, GPU and bare metal servers paid in crypto",
+  "keywords": [
+    "neckrez",
+    "vps",
+    "cloud",
+    "api",
+    "sdk",
+    "crypto",
+    "bitcoin",
+    "monero",
+    "gpu",
+    "server",
+    "typescript"
+  ],
+  "homepage": "https://neckrez.tech/docs/sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sauberr/neckrez-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Sauberr/neckrez-js/issues"
+  },
+  "license": "MIT",
+  "author": "Neckrez <support@neckrez.tech>",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test test/",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
